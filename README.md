@@ -1,6 +1,6 @@
-# 🧠 Actividad Sumativa Semana 5 – Desarrollo Orientado a Objetos I
+# 🧠 Actividad Formativa Semana 6 – Desarrollo Orientado a Objetos I
 
-**Proyecto LlanquihueTourApp – Organización modular y creación de una librería personalizada**
+**Proyecto LlanquihueTourApp – Creando jerarquías de clases con herencia simple**
 
 ## 👤 Autor del proyecto
 
@@ -8,38 +8,41 @@
 - **Sección:** 2026_204_OL_PRY2202_24684769_PCT
 - **Carrera:** Analista Programador Computacional
 - **Sede:** Campus Online
+
 ---
 
 ## 📘 Descripción general del sistema
 
-Este proyecto corresponde a la actividad sumativa de la semana 5 de la asignatura Desarrollo Orientado a Objetos I, y continúa el trabajo de la semana anterior. Es el sistema de la agencia de turismo Llanquihue Tour, ubicada en la Región de Los Lagos.
+Este proyecto corresponde a la actividad formativa de la semana 6 de la asignatura Desarrollo Orientado a Objetos I, y continúa el trabajo de las semanas anteriores. Es el sistema de la agencia de turismo Llanquihue Tour, ubicada en la Región de Los Lagos.
 
-El programa lee los tours desde un archivo de texto y los guarda en una lista de objetos. Cada tour tiene un guía y un transporte asociados, que son clases aparte (composición entre `Tour`, `Guia` y `Transporte`). Después muestra todos los tours por consola y aplica tres operaciones sobre ellos:
+### Objetivo de esta semana
 
-- Un historial de tours consultados, con una pila (`Stack`).
-- Una búsqueda de un tour por su nombre, con un mapa (`HashMap`).
-- Un filtro que muestra solo los tours con precio mayor a 25.000 pesos.
-  Cada línea del archivo es un tour, con sus datos separados por punto y coma: nombre, tipo, precio, horas y cupos, seguidos de los datos del guía (nombre, años de experiencia y especialidad) y del transporte (tipo, capacidad y empresa). Por ejemplo:
+El objetivo es aplicar herencia simple para representar los distintos servicios turísticos que ofrece la agencia. Todos tienen un nombre y una duración en horas, pero cada tipo de servicio agrega un dato propio. Por eso se creó una clase base con los atributos comunes y tres subclases que la extienden.
+
+Cada subclase usa `super(...)` en su constructor para reutilizar los atributos de la clase base, y sobrescribe `toString()` para mostrar toda su información.
 
 ```
-Paseo Lago Llanquihue;Lacustre;25000;3;15;Carlos Soto;8;Navegacion lacustre;Bote;Lagos del Sur;20
+ServicioTuristico
+├── RutaGastronomica
+├── PaseoLacustre
+└── ExcursionCultural
 ```
 
-Las líneas con datos inválidos (campos faltantes, números mal escritos o valores negativos) se omiten y se avisa por consola.
- 
 ---
 
-## 🧱 Paquetes y clases
+## 🧩 Clases creadas
 
-| Paquete | Clase | Para qué sirve |
+| Clase | Hereda de | Atributos |
 |---|---|---|
-| `app` | `Main` | Clase principal: carga los datos y muestra los resultados |
-| `data` | `GestorDatos` | Lee el archivo y crea los objetos `Tour` |
-| `model` | `Tour` | Representa un tour, e incluye un `Guia` y un `Transporte` |
-| `model` | `Guia` | Representa al guía de un tour |
-| `model` | `Transporte` | Representa el transporte de un tour |
-| `service` | `GestorColecciones` | Historial con `Stack` y búsqueda por nombre con `HashMap` |
- 
+| `ServicioTuristico` | — | `nombre` y `duracionHoras` (comunes a todos los servicios) |
+| `RutaGastronomica` | `ServicioTuristico` | `numeroDeParadas` |
+| `PaseoLacustre` | `ServicioTuristico` | `tipoEmbarcacion` |
+| `ExcursionCultural` | `ServicioTuristico` | `lugarHistorico` |
+
+Además, la clase `GestorServicios` (paquete `data`) crea los servicios de prueba de cada tipo, y la clase `Main` (paquete `ui`) los muestra por consola.
+
+Del trabajo de las semanas anteriores se mantienen las clases `Tour`, `Guia`, `Transporte`, `GestorDatos` y `GestorColecciones`.
+
 ---
 
 ## 📁 Estructura del proyecto
@@ -48,39 +51,47 @@ Las líneas con datos inválidos (campos faltantes, números mal escritos o valo
 📁 LlanquihueTourApp
 ├── src/
 │   ├── cl/llanquihuetourapp/
-│   │   ├── app/
-│   │   │   └── Main.java               # Clase principal
 │   │   ├── data/
-│   │   │   └── GestorDatos.java        # Lee el archivo y crea los objetos
+│   │   │   ├── GestorDatos.java         # Lee tours.txt (semanas anteriores)
+│   │   │   └── GestorServicios.java     # Crea los servicios de prueba
 │   │   ├── model/
-│   │   │   ├── Guia.java               # Clase que representa un guía
-│   │   │   ├── Tour.java               # Clase que representa un tour
-│   │   │   └── Transporte.java         # Clase que representa un transporte
-│   │   └── service/
-│   │       └── GestorColecciones.java  # Stack y HashMap
+│   │   │   ├── ServicioTuristico.java   # Superclase
+│   │   │   ├── RutaGastronomica.java    # Subclase
+│   │   │   ├── PaseoLacustre.java       # Subclase
+│   │   │   ├── ExcursionCultural.java   # Subclase
+│   │   │   ├── Tour.java
+│   │   │   ├── Guia.java
+│   │   │   └── Transporte.java
+│   │   ├── service/
+│   │   │   └── GestorColecciones.java
+│   │   └── ui/
+│   │       └── Main.java                # Clase principal
 │   └── resources/
-│       └── tours.txt                   # Datos de los tours
+│       └── tours.txt                    # Datos de los tours
 └── README.md
 ```
- 
+
 ---
 
 ## ⚙️ Instrucciones para ejecutar la clase Main
 
 1. Clona el repositorio desde GitHub:
+
 ```
 git clone https://github.com/Apsulon/llanquihue-tour-app.git
 ```
 
 2. Abre el proyecto en IntelliJ IDEA (necesitas JDK 11 o superior).
-3. Abre la clase `Main`, que está en `cl/llanquihuetourapp/app/Main.java`, y ejecútala.
-4. En la consola aparecen, en este orden: todos los tours, el guía y el transporte de cada uno, el historial, la búsqueda por nombre y los tours con precio mayor a 25.000.
-   El programa busca el archivo en `src/resources/tours.txt`, así que debe ejecutarse desde la carpeta del proyecto. IntelliJ lo hace así por defecto.
+3. Abre la clase `Main`, que está en `cl/llanquihuetourapp/ui/Main.java`, y ejecútala.
+4. En la consola aparecen los tours cargados desde el archivo, los servicios turísticos de prueba (rutas gastronómicas, paseos lacustres y excursiones culturales), el historial, la búsqueda por nombre y los tours con precio mayor a 25.000.
+
+El programa busca el archivo en `src/resources/tours.txt`, así que debe ejecutarse desde la carpeta del proyecto. IntelliJ lo hace así por defecto.
 
 ---
 
 - **Repositorio GitHub:** https://github.com/Apsulon/llanquihue-tour-app
-- **Fecha de entrega:** [23/11/2026]
+- **Fecha de entrega:** [30/11/2026]
+
 ---
 
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Sumativa Semana 5
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa Semana 6

@@ -1,6 +1,8 @@
-package cl.llanquihuetourapp.app;
+package cl.llanquihuetourapp.ui;
+
 
 import cl.llanquihuetourapp.data.GestorDatos;
+import cl.llanquihuetourapp.data.GestorServicios;
 import cl.llanquihuetourapp.model.Tour;
 import cl.llanquihuetourapp.service.GestorColecciones;
 
@@ -24,7 +26,11 @@ public class Main {
                 System.out.println(tour);
             }
 
-            //Colecciones
+            //- - - HERENCIA - - -
+            GestorServicios servicios = new GestorServicios();
+            servicios.crearServicios();
+
+            //- - - Colecciones - - -
             GestorColecciones gestorColecciones = new GestorColecciones();
 
             //Stack
