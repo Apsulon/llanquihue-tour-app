@@ -29,4 +29,12 @@ public class PaseoLacustre extends ServicioTuristico{
                 ", tipoEmbarcacion=" + tipoEmbarcacion +
                 '}';
     }
+
+    @Override
+    public void mostrarInformacion() {
+        System.out.println("\n= = = PaseoLacustre = = =                 ");
+        System.out.println("Nombre: " + getNombre());
+        System.out.println("Duracion: " + getDuracionHoras());
+        System.out.println("Tipo de Embarcacion: " + getTipoEmbarcacion());
+    }
 }

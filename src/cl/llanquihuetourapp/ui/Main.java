@@ -3,6 +3,7 @@ package cl.llanquihuetourapp.ui;
 
 import cl.llanquihuetourapp.data.GestorDatos;
 import cl.llanquihuetourapp.data.GestorServicios;
+import cl.llanquihuetourapp.model.RutaGastronomica;
 import cl.llanquihuetourapp.model.Tour;
 import cl.llanquihuetourapp.service.GestorColecciones;
 
@@ -26,7 +27,7 @@ public class Main {
                 System.out.println(tour);
             }
 
-            //- - - HERENCIA - - -
+            //- - - Herencia y Sobrescritura - - -
             GestorServicios servicios = new GestorServicios();
             servicios.crearServicios();
 

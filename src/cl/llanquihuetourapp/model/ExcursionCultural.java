@@ -29,4 +29,12 @@ public class ExcursionCultural extends ServicioTuristico{
                 ", lugarHistorico=" + lugarHistorico +
                 '}';
     }
+
+    @Override
+    public void mostrarInformacion(){
+        System.out.println("\n= = = Excursion Cultural = = =");
+        System.out.println("Nombre: " + getNombre());
+        System.out.println("Duracion: " + getDuracionHoras());
+        System.out.println("Lugar Historico: " + lugarHistorico);
+    }
 }

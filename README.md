@@ -1,6 +1,6 @@
-# 🧠 Actividad Formativa Semana 6 – Desarrollo Orientado a Objetos I
+# 🧠 Actividad Formativa Semana 7 – Desarrollo Orientado a Objetos I
 
-**Proyecto LlanquihueTourApp – Creando jerarquías de clases con herencia simple**
+**Proyecto LlanquihueTourApp – Aplicando Herencia y Polimorfismo**
 
 ## 👤 Autor del proyecto
 
@@ -13,13 +13,11 @@
 
 ## 📘 Descripción general del sistema
 
-Este proyecto corresponde a la actividad formativa de la semana 6 de la asignatura Desarrollo Orientado a Objetos I, y continúa el trabajo de las semanas anteriores. Es el sistema de la agencia de turismo Llanquihue Tour, ubicada en la Región de Los Lagos.
+Este proyecto corresponde a la actividad formativa de la semana 7 de la asignatura Desarrollo Orientado a Objetos I, y continúa el trabajo de las semanas anteriores. Es el sistema de la agencia de turismo Llanquihue Tour, ubicada en la Región de Los Lagos.
 
 ### Objetivo de esta semana
 
-El objetivo es aplicar herencia simple para representar los distintos servicios turísticos que ofrece la agencia. Todos tienen un nombre y una duración en horas, pero cada tipo de servicio agrega un dato propio. Por eso se creó una clase base con los atributos comunes y tres subclases que la extienden.
-
-Cada subclase usa `super(...)` en su constructor para reutilizar los atributos de la clase base, y sobrescribe `toString()` para mostrar toda su información.
+El objetivo es aplicar polimorfismo y el uso de colecciones genéricas sobre la jerarquía de clases creada anteriormente. Se almacena distintos tipos de servicios turísticos en una misma colección de tipo `List<ServicioTuristico>` y se recorren de forma polimórfica, invocando el método `mostrarInformacion()` sobrescrito en cada subclase.
 
 ```
 ServicioTuristico
@@ -30,16 +28,16 @@ ServicioTuristico
 
 ---
 
-## 🧩 Clases creadas
+## 🧩 Clases creadas / modificadas
 
-| Clase | Hereda de | Atributos |
+| Clase | Hereda de | Atributos / Métodos principales |
 |---|---|---|
-| `ServicioTuristico` | — | `nombre` y `duracionHoras` (comunes a todos los servicios) |
-| `RutaGastronomica` | `ServicioTuristico` | `numeroDeParadas` |
-| `PaseoLacustre` | `ServicioTuristico` | `tipoEmbarcacion` |
-| `ExcursionCultural` | `ServicioTuristico` | `lugarHistorico` |
+| `ServicioTuristico` | — | `nombre`, `duracionHoras` + método `mostrarInformacion()` |
+| `RutaGastronomica` | `ServicioTuristico` | `numeroDeParadas` + sobrescribe `mostrarInformacion()` |
+| `PaseoLacustre` | `ServicioTuristico` | `tipoEmbarcacion` + sobrescribe `mostrarInformacion()` |
+| `ExcursionCultural` | `ServicioTuristico` | `lugarHistorico` + sobrescribe `mostrarInformacion()` |
 
-Además, la clase `GestorServicios` (paquete `data`) crea los servicios de prueba de cada tipo, y la clase `Main` (paquete `ui`) los muestra por consola.
+Además, la clase `GestorServicios` (paquete `data`) crea una lista polimórfica con al menos cinco servicios y los recorre usando un ciclo `for-each`, llamando al método `mostrarInformacion()` desde una referencia de tipo `ServicioTuristico`.
 
 Del trabajo de las semanas anteriores se mantienen las clases `Tour`, `Guia`, `Transporte`, `GestorDatos` y `GestorColecciones`.
 
@@ -90,8 +88,8 @@ El programa busca el archivo en `src/resources/tours.txt`, así que debe ejecuta
 ---
 
 - **Repositorio GitHub:** https://github.com/Apsulon/llanquihue-tour-app
-- **Fecha de entrega:** [30/11/2026]
+- **Fecha de entrega:** [07/12/2026]
 
 ---
 
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa Semana 6
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa Semana 7

@@ -30,4 +30,10 @@ public class ServicioTuristico {
                 ", duracionHoras=" + duracionHoras +
                 '}';
     }
+
+    public void mostrarInformacion(){
+        System.out.println("Nombre: " + nombre);
+        System.out.println("DuracionHoras: " + duracionHoras);
+    }
+
 }

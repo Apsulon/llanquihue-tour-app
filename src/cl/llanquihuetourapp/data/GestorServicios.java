@@ -1,8 +1,12 @@
 package cl.llanquihuetourapp.data;
 
+import cl.llanquihuetourapp.model.ServicioTuristico;
 import cl.llanquihuetourapp.model.ExcursionCultural;
 import cl.llanquihuetourapp.model.PaseoLacustre;
 import cl.llanquihuetourapp.model.RutaGastronomica;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GestorServicios {
 
@@ -15,15 +19,21 @@ public class GestorServicios {
         PaseoLacustre paseo2 = new PaseoLacustre("Paseo en Catamaran", 1, "Catamaran");
         ExcursionCultural excursion2 = new ExcursionCultural("Excursion Teatro del Lago", 2,"Teatro del lago de Frutillar");
 
+        List<ServicioTuristico> ListaServicios = new ArrayList<>();
 
+        ListaServicios.add(ruta1);
+        ListaServicios.add(ruta2);
+        ListaServicios.add(paseo1);
+        ListaServicios.add(paseo2);
+        ListaServicios.add(excursion1);
+        ListaServicios.add(excursion2);
 
-        System.out.println("\n= = = NUEVA INFORMACION DE TOURS = = = ");
+        for (ServicioTuristico servicio : ListaServicios) {
+            servicio.mostrarInformacion();
+        }
+
+        System.out.println("\n= = = NUEVA INFORMACION DE TOURS = = = (Clase 6)");
         System.out.println("\n" +ruta1);
-        System.out.println(ruta2);
-        System.out.println(paseo1);
-        System.out.println(paseo2);
-        System.out.println(excursion1);
-        System.out.println(excursion2);
 
     }
 
