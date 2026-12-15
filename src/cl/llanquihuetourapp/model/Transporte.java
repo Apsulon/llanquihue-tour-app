@@ -1,6 +1,8 @@
 package cl.llanquihuetourapp.model;
 
-public class Transporte {
+import java.io.Serializable;
+
+public class Transporte implements Registrable {
 
     private String nombreEmpresa;
     private String tipo;
@@ -58,5 +60,10 @@ public class Transporte {
                 ", tipo='" + tipo + '\'' +
                 ", capacidad=" + capacidad +
                 '}';
+    }
+
+    @Override
+    public void mostrarResumen() {
+        System.out.println("Transporte: " + nombreEmpresa + "| Tipo: " + tipo + "| Capacidad: " + capacidad);
     }
 }

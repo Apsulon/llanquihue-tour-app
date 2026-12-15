@@ -1,9 +1,8 @@
 package cl.llanquihuetourapp.ui;
 
-
 import cl.llanquihuetourapp.data.GestorDatos;
+import cl.llanquihuetourapp.data.GestorEntidades;
 import cl.llanquihuetourapp.data.GestorServicios;
-import cl.llanquihuetourapp.model.RutaGastronomica;
 import cl.llanquihuetourapp.model.Tour;
 import cl.llanquihuetourapp.service.GestorColecciones;
 
@@ -56,10 +55,23 @@ public class Main {
             if (!hayPreciosAltos){
                 System.out.println("No se encontraron precios altos");
             }
+
+            System.out.println("\n ===== GESTION DE ENTIDADES =====  (semana 8)");
+
+            GestorEntidades  gestorEntidades = new GestorEntidades();
+            gestorEntidades.mostrarLista();
+
+
+
         }catch (IOException e) {
             System.err.println("No se pudo leer el archivo" + ruta.toAbsolutePath());
             System.err.println("Detalle: " + e.getMessage());
         }
+
+        GestorEntidades gestorEntidades = new GestorEntidades();
+
+        VentanaPrincipal ventana = new VentanaPrincipal(gestorEntidades);
+        ventana.iniciar();
 
     }
 }

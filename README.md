@@ -1,6 +1,7 @@
-# 🧠 Actividad Formativa Semana 7 – Desarrollo Orientado a Objetos I
 
-**Proyecto LlanquihueTourApp – Aplicando Herencia y Polimorfismo**
+# 🧠 Actividad Sumativa Semana 8 – Desarrollo Orientado a Objetos I
+
+**Proyecto LlanquihueTourApp – Integrando interfaces, polimorfismo y estructuras dinámicas**
 
 ## 👤 Autor del proyecto
 
@@ -13,33 +14,32 @@
 
 ## 📘 Descripción general del sistema
 
-Este proyecto corresponde a la actividad formativa de la semana 7 de la asignatura Desarrollo Orientado a Objetos I, y continúa el trabajo de las semanas anteriores. Es el sistema de la agencia de turismo Llanquihue Tour, ubicada en la Región de Los Lagos.
+Este proyecto corresponde a la actividad sumativa de la semana 8 de la asignatura Desarrollo Orientado a Objetos I, y continúa el trabajo de las semanas anteriores. Es el sistema de la agencia de turismo Llanquihue Tour, ubicada en la Región de Los Lagos.
 
-### Objetivo de esta semana
+Esta semana se agregaron otras entidades que la agencia necesita gestionar: guías turísticos, transportes y colaboradores externos. Todas cumplen un mismo contrato, la interfaz `Registrable`, y por eso se pueden guardar juntas en una misma colección y mostrar de la misma forma.
 
-El objetivo es aplicar polimorfismo y el uso de colecciones genéricas sobre la jerarquía de clases creada anteriormente. Se almacena distintos tipos de servicios turísticos en una misma colección de tipo `List<ServicioTuristico>` y se recorren de forma polimórfica, invocando el método `mostrarInformacion()` sobrescrito en cada subclase.
+El sistema permite:
 
-```
-ServicioTuristico
-├── RutaGastronomica
-├── PaseoLacustre
-└── ExcursionCultural
-```
+- Guardar guías, transportes y colaboradores externos en una sola lista (`ArrayList<Registrable>`).
+- Reconocer con `instanceof` de qué tipo es cada objeto de la lista.
+- Ingresar nuevas entidades desde una ventana con cuadros de diálogo (`JOptionPane`) y mostrar las que ya existen.
 
 ---
 
-## 🧩 Clases creadas / modificadas
+## 🧩 Clases e interfaces utilizadas
 
-| Clase | Hereda de | Atributos / Métodos principales |
+| Clase / interfaz | Paquete | Para qué sirve |
 |---|---|---|
-| `ServicioTuristico` | — | `nombre`, `duracionHoras` + método `mostrarInformacion()` |
-| `RutaGastronomica` | `ServicioTuristico` | `numeroDeParadas` + sobrescribe `mostrarInformacion()` |
-| `PaseoLacustre` | `ServicioTuristico` | `tipoEmbarcacion` + sobrescribe `mostrarInformacion()` |
-| `ExcursionCultural` | `ServicioTuristico` | `lugarHistorico` + sobrescribe `mostrarInformacion()` |
+| `Registrable` (interfaz) | `model` | Contrato común: declara el método `mostrarResumen()` |
+| `Persona` | `model` | Superclase de `Guia` y `ColaboradorExterno` (nombre y teléfono) |
+| `Guia` | `model` | Hereda de `Persona` e implementa `Registrable` |
+| `ColaboradorExterno` | `model` | Hereda de `Persona` e implementa `Registrable` |
+| `Transporte` | `model` | Implementa `Registrable` |
+| `GestorEntidades` | `data` | Guarda las entidades en un `ArrayList<Registrable>` y las recorre usando `instanceof` |
+| `VentanaPrincipal` | `ui` | Menú y formularios con `JOptionPane` |
+| `Main` | `ui` | Clase principal |
 
-Además, la clase `GestorServicios` (paquete `data`) crea una lista polimórfica con al menos cinco servicios y los recorre usando un ciclo `for-each`, llamando al método `mostrarInformacion()` desde una referencia de tipo `ServicioTuristico`.
-
-Del trabajo de las semanas anteriores se mantienen las clases `Tour`, `Guia`, `Transporte`, `GestorDatos` y `GestorColecciones`.
+De las semanas anteriores se mantienen `ServicioTuristico` con sus subclases (`RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`), `Tour`, `GestorDatos`, `GestorServicios` y `GestorColecciones`.
 
 ---
 
@@ -50,22 +50,27 @@ Del trabajo de las semanas anteriores se mantienen las clases `Tour`, `Guia`, `T
 ├── src/
 │   ├── cl/llanquihuetourapp/
 │   │   ├── data/
-│   │   │   ├── GestorDatos.java         # Lee tours.txt (semanas anteriores)
-│   │   │   └── GestorServicios.java     # Crea los servicios de prueba
+│   │   │   ├── GestorDatos.java
+│   │   │   ├── GestorEntidades.java      # Colección de Registrable e instanceof
+│   │   │   └── GestorServicios.java
 │   │   ├── model/
-│   │   │   ├── ServicioTuristico.java   # Superclase
-│   │   │   ├── RutaGastronomica.java    # Subclase
-│   │   │   ├── PaseoLacustre.java       # Subclase
-│   │   │   ├── ExcursionCultural.java   # Subclase
-│   │   │   ├── Tour.java
+│   │   │   ├── Registrable.java          # Interfaz
+│   │   │   ├── Persona.java              # Superclase
 │   │   │   ├── Guia.java
-│   │   │   └── Transporte.java
+│   │   │   ├── ColaboradorExterno.java
+│   │   │   ├── Transporte.java
+│   │   │   ├── ServicioTuristico.java
+│   │   │   ├── RutaGastronomica.java
+│   │   │   ├── PaseoLacustre.java
+│   │   │   ├── ExcursionCultural.java
+│   │   │   └── Tour.java
 │   │   ├── service/
 │   │   │   └── GestorColecciones.java
 │   │   └── ui/
-│   │       └── Main.java                # Clase principal
+│   │       ├── Main.java                 # Clase principal
+│   │       └── VentanaPrincipal.java     # Interfaz gráfica
 │   └── resources/
-│       └── tours.txt                    # Datos de los tours
+│       └── tours.txt
 └── README.md
 ```
 
@@ -81,15 +86,16 @@ git clone https://github.com/Apsulon/llanquihue-tour-app.git
 
 2. Abre el proyecto en IntelliJ IDEA (necesitas JDK 11 o superior).
 3. Abre la clase `Main`, que está en `cl/llanquihuetourapp/ui/Main.java`, y ejecútala.
-4. En la consola aparecen los tours cargados desde el archivo, los servicios turísticos de prueba (rutas gastronómicas, paseos lacustres y excursiones culturales), el historial, la búsqueda por nombre y los tours con precio mayor a 25.000.
+4. Primero aparecen en la consola los tours, los servicios turísticos y las colecciones de las semanas anteriores. Después se abre una ventana con el menú.
+5. Desde el menú puedes ingresar un guía, un transporte o un colaborador externo, y elegir "Mostrar todas las entidades". Esa lista se muestra en la consola.
 
 El programa busca el archivo en `src/resources/tours.txt`, así que debe ejecutarse desde la carpeta del proyecto. IntelliJ lo hace así por defecto.
 
 ---
 
 - **Repositorio GitHub:** https://github.com/Apsulon/llanquihue-tour-app
-- **Fecha de entrega:** [07/12/2026]
+- **Fecha de entrega:** [13/12/2026]
 
 ---
 
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa Semana 7
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Sumativa Semana 8

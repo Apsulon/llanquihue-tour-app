@@ -16,7 +16,7 @@ public class Tour {
         this.precio = 0;
         this.horas = 0;
         this.cupos = 0;
-        this.guia = new Guia();
+        this.guia = new Guia("Sin nombre", "Sin telefono", 0, "Sin especialidad");
         this.transporte = new Transporte();
     }
 

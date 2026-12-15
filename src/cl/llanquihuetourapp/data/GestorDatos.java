@@ -32,7 +32,7 @@ public class GestorDatos {
 
                 String[] campos = linea.split(";", -1);
 
-                if (campos.length != 11) {
+                if (campos.length != 12) {
                     System.err.println("Se omite linea" + numeroLinea + ": esperabamos 11 campos");
                     continue;
                 }
@@ -46,10 +46,10 @@ public class GestorDatos {
                     int cupos = Integer.parseInt(campos[4].trim());
 
                     //Datos del guia
-                    Guia guia = new Guia(campos[5].trim(), Integer.parseInt(campos[6].trim()), campos[7].trim());
+                    Guia guia = new Guia(campos[5].trim(), campos[6].trim(), Integer.parseInt(campos[7].trim()), campos[8].trim());
 
                     //Datos del transporte
-                    Transporte transporte = new Transporte(campos[8].trim(), campos[9].trim(), Integer.parseInt(campos[10]));
+                    Transporte transporte = new Transporte(campos[9].trim(), campos[10].trim(), Integer.parseInt(campos[11]));
 
                     Tour tour = new Tour(nombre, tipo, precio, horas, cupos, guia, transporte);
 

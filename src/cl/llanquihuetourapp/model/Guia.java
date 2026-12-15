@@ -1,32 +1,15 @@
 package cl.llanquihuetourapp.model;
 
-public class Guia {
+public class Guia extends Persona implements Registrable {
 
-    private String nombre;
     private int añosExperiencia;
     private String especialidad;
 
-    public Guia() {
-        this.nombre = "Sin nombre";
-        this.añosExperiencia = 0;
-        this.especialidad = "Sin especialidad";
-    }
 
-    public Guia(String nombre, int añosExperiencia, String especialidad) {
-        this.nombre = nombre;
+    public Guia(String nombre, String telefono, int añosExperiencia, String especialidad) {
+        super(nombre, telefono);
         this.añosExperiencia = añosExperiencia;
         this.especialidad = especialidad;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre (String nombre){
-        if (nombre == null || nombre.isBlank()){
-            throw new IllegalArgumentException("El nombre del guia no puede estar vacio");
-        }
-        this.nombre = nombre.trim();
     }
 
     public int getAñosExperiencia() {
@@ -54,9 +37,16 @@ public class Guia {
     @Override
     public String toString() {
         return "Guia{" +
-                "nombre='" + nombre + '\'' +
+                "nombre='" + getNombre() + '\'' +
+                ", telefono='" + getTelefono() + '\'' +
                 ", añosExperiencia=" + añosExperiencia +
                 ", especialidad='" + especialidad + '\'' +
                 '}';
     }
+
+    @Override
+    public  void mostrarResumen() {
+        System.out.println("Guia: " + getNombre() + " | Telefono: " + getTelefono() + " | Experiencia: " + añosExperiencia + " años | Especialidad: " + especialidad);
+    }
+
 }
